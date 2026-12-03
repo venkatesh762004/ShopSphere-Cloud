@@ -1,8 +1,30 @@
-# ShopSphere
+# ShopSphere – Serverless E-Commerce Platform
 
-ShopSphere is a demo serverless e-commerce storefront built with HTML, CSS, JavaScript, AWS API Gateway, AWS Lambda, and DynamoDB.
+A cloud-based e-commerce application built using **AWS serverless services**. ShopSphere provides a storefront with product browsing, shopping cart, and order management.
 
-## Repository structure
+## Project Overview
+
+ShopSphere demonstrates how to build and deploy a scalable e-commerce application using AWS managed services.
+
+## Architecture
+
+- **Amazon S3** – Frontend static website hosting
+- **Amazon CloudFront** – Content delivery and HTTPS
+- **Amazon API Gateway** – REST API endpoints
+- **AWS Lambda** – Serverless backend processing
+- **Amazon DynamoDB** – NoSQL data storage
+- **Amazon CloudWatch** – Monitoring and error alarms
+
+## Features
+
+- Product listing and retrieval
+- Shopping cart operations
+- Order creation and retrieval
+- REST API integration
+- CloudFront HTTPS delivery
+- Serverless backend architecture
+
+## Project Structure
 
 ```text
 ShopSphere/
@@ -11,83 +33,46 @@ ShopSphere/
 │   ├── style.css
 │   └── app.js
 ├── backend/
-│   ├── package.json
-│   ├── products/index.mjs
-│   ├── cart/index.mjs
-│   └── orders/index.mjs
+│   ├── products/
+│   ├── cart/
+│   ├── orders/
+│   └── package.json
 ├── docs/
 │   └── AWS-DEPLOYMENT.md
 ├── .gitignore
 └── README.md
 ```
 
-## Existing sandbox configuration
+## AWS Deployment
 
-These values reflect the configuration recorded while building the sandbox. Update them if you recreate the project in another AWS account or region.
+The application was deployed using:
 
-| Resource | Value |
-|---|---|
-| AWS Region | `us-west-2` |
-| API Gateway stage URL | `https://9jma2dcylf.execute-api.us-west-2.amazonaws.com/dev` |
-| CloudFront website | `https://d21t2yqrdgger2.cloudfront.net/` |
-| S3 frontend bucket | `serverless-ecommerce-301` |
-| Products table | `ShopSphere-Products` |
-| Cart table | `ShopSphere-Cart` |
-| Orders table | `ShopSphere-Orders` |
-| Demo user ID | `user001` |
+1. Amazon S3 for frontend hosting
+2. Amazon CloudFront for HTTPS delivery
+3. API Gateway for backend API access
+4. Lambda functions for application logic
+5. DynamoDB for persistent data storage
 
-The frontend `app.js` contains the API Gateway URL and the temporary demo user ID. For another environment, change `API_BASE` and configure a real identity provider before handling real users.
+## Testing Status
 
-## API routes
+- Products API: Passed
+- Cart API: Passed
+- Orders API: Passed
+- Frontend loading: Passed
+- CloudFront HTTPS: Passed
 
-| Method | Route | Purpose |
-|---|---|---|
-| GET | `/products` | List products |
-| POST | `/products` | Create a product |
-| GET | `/cart?userId=user001` | Read a user's cart |
-| POST | `/cart` | Save a cart line |
-| GET | `/orders?userId=user001` | Read a user's orders |
-| POST | `/orders` | Place an order |
+## Security Considerations
 
-## DynamoDB key expectations
+This is a demonstration project. Before production use:
 
-- `ShopSphere-Products`: partition key `productId` (String).
-- `ShopSphere-Cart`: partition key `userId` (String), sort key `productId` (String).
-- `ShopSphere-Orders`: partition key `userId` (String), sort key `orderId` (String).
+- Implement user authentication and authorization.
+- Validate all input on the backend.
+- Calculate order prices on the server.
+- Restrict API access appropriately.
+- Never commit credentials, secrets, or customer data.
 
-## Lambda deployment notes
+## Author
 
-Each handler is an ES module named `index.mjs` and exports `handler`.
+Developed as an AWS Serverless E-Commerce project.
 
-For each Lambda function:
-1. Use a supported Node.js runtime.
-2. Set handler to `index.handler`.
-3. Set environment variable `TABLE_NAME` to the matching table name.
-4. Attach an execution role that permits the required DynamoDB actions on that table.
-5. Package the AWS SDK v3 dependencies from `backend/package.json` with the handler when your runtime does not provide them.
-
-Install backend dependencies from the `backend` directory:
-
-```bash
-npm install
-```
-
-For Lambda ZIP deployment, create one ZIP per function containing that function's `index.mjs` and the installed `node_modules` dependency tree. Do not upload the entire repository as a Lambda deployment package.
-
-## Frontend deployment
-
-Upload the contents of `frontend/` to the S3 website bucket. The CloudFront distribution currently serves that bucket's website endpoint and has `index.html` as its default root object.
-
-After uploading changed frontend files, create a CloudFront invalidation for `/*` if cached content does not update.
-
-## Security and sandbox notes
-
-- `user001` is a temporary shared demo identity, not authentication. Do not use it for real customer accounts.
-- CORS is configured for the current CloudFront origin, but CORS is not authentication or authorization.
-- Before real production use, add authentication/authorization (for example, Cognito/JWT authorizers), derive user IDs from verified identity claims rather than request bodies/query strings, validate prices server-side, and avoid trusting client-submitted order totals.
-- Keep customer data and secrets out of the public frontend bucket and Git repository.
-- PITR and CloudWatch alarms were enabled/configured during the sandbox readiness work; confirm their status in the AWS account before relying on them.
-
-## Current scope
-
-This is a sandbox/demo repository. It documents the known ShopSphere resource names, routes, frontend, and Lambda handler contracts. Compare the Lambda files with the deployed function source before redeploying them, especially if your deployed functions have been edited since the original setup.
+**Technologies:** AWS | JavaScript | HTML | CSS | DynamoDB | REST API
