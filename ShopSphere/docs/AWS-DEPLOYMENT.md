@@ -1,38 +1,63 @@
-# AWS deployment notes
+# ShopSphere – AWS Deployment Guide
 
-## Resources already used by the sandbox
+## AWS Services Used
 
-- Region: `us-west-2`
-- S3 bucket: `serverless-ecommerce-301`
-- CloudFront: `d21t2yqrdgger2.cloudfront.net`
-- API Gateway: `9jma2dcylf.execute-api.us-west-2.amazonaws.com`, stage `dev`
-- DynamoDB: `ShopSphere-Products`, `ShopSphere-Cart`, `ShopSphere-Orders`
+| AWS Service | Purpose |
+|---|---|
+| Amazon S3 | Frontend hosting |
+| Amazon CloudFront | HTTPS content delivery |
+| Amazon API Gateway | REST API |
+| AWS Lambda | Backend processing |
+| Amazon DynamoDB | Database |
+| Amazon CloudWatch | Monitoring and alarms |
 
-## API Gateway
+## Deployment Steps
 
-Configure these routes and integrations:
+### 1. Frontend – Amazon S3
+- Create an S3 bucket.
+- Upload `index.html`, `style.css`, and `app.js`.
+- Enable static website hosting.
 
-```text
-GET    /products  -> Products Lambda
-POST   /products  -> Products Lambda
-GET    /cart      -> Cart Lambda
-POST   /cart      -> Cart Lambda
-GET    /orders    -> Orders Lambda
-POST   /orders    -> Orders Lambda
-```
+### 2. CloudFront
+- Create a CloudFront distribution.
+- Configure the S3 website endpoint as the origin.
+- Set the default root object to `index.html`.
+- Enable HTTPS delivery.
 
-CORS allow origin for the current website:
+### 3. Backend – AWS Lambda
+Create Lambda functions for:
+- Products
+- Cart
+- Orders
 
-```text
-https://d21t2yqrdgger2.cloudfront.net
-```
+Configure the required DynamoDB permissions for each function.
 
-Allow methods `GET, POST, OPTIONS` and headers `content-type, authorization`. Deploy changes to the `dev` stage if automatic deployment is disabled.
+### 4. API Gateway
+- Create the API routes.
+- Integrate routes with their corresponding Lambda functions.
+- Configure CORS to allow the CloudFront frontend origin.
+- Deploy the API stage.
 
-## DynamoDB
+### 5. DynamoDB
+Create tables for:
+- Products
+- Cart
+- Orders
 
-Create the tables with the key schemas documented in the root README. The Lambda execution roles need the corresponding `Scan`/`PutItem` permissions for Products and `PutItem`/`Query` permissions for Cart and Orders.
+Enable point-in-time recovery for data protection.
 
-## CloudFront / S3
+### 6. CloudWatch
+Configure Lambda error alarms to monitor backend failures.
 
-The recorded distribution uses the S3 static website endpoint as a custom origin. If retaining that origin type, use the website endpoint configuration; do not attach S3 REST-origin OAC settings to an S3 website endpoint. For a stronger production architecture, migrate to a private S3 REST origin and configure CloudFront Origin Access Control as a separate change.
+## Deployment Verification
+
+- Frontend loads through CloudFront HTTPS.
+- Products API tested successfully.
+- Cart API tested successfully.
+- Orders API tested successfully.
+
+## Important Security Notes
+
+This is a demonstration deployment. Before production use, implement authentication, authorization, backend validation, and secure order-price calculations.
+
+Never commit AWS credentials or secrets to GitHub.
