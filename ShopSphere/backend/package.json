@@ -1,0 +1,11 @@
+{
+  "name": "shopsphere-serverless-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ShopSphere demo storefront and AWS Lambda handlers",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.900.0",
+    "@aws-sdk/lib-dynamodb": "^3.900.0"
+  }
+}

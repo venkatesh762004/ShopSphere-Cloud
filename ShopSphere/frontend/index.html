@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop curated everyday essentials at ShopSphere.">
+  <title>ShopSphere — Everyday, better.</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span> ShopSphere</a>
+    <nav aria-label="Main navigation">
+      <a href="#products">Products</a>
+      <button id="open-cart" class="cart-link" type="button">Cart <span id="cart-count">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE EVERYDAY EDIT</p>
+        <h1>Everyday essentials.<br><span>Thoughtfully chosen.</span></h1>
+        <p>Useful things, considered design, and a smoother way to shop.</p>
+        <a class="primary-link" href="#products">Explore the collection</a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="hero-orb"></div><div class="hero-card">A little better,<br>every day.</div></div>
+    </section>
+
+    <section id="products" class="shop-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">CURATED FOR YOU</p><h2>Shop the collection</h2></div>
+        <p id="result-count" class="result-count">Loading products…</p>
+      </div>
+      <div class="toolbar">
+        <input id="search-input" type="search" placeholder="Search products…" aria-label="Search products">
+        <div id="category-filters" class="filters" aria-label="Filter by category">
+          <button class="filter-button active" data-category="All" type="button">All</button>
+          <button class="filter-button" data-category="Tech" type="button">Tech</button>
+          <button class="filter-button" data-category="Home" type="button">Home</button>
+          <button class="filter-button" data-category="Lifestyle" type="button">Lifestyle</button>
+        </div>
+      </div>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+    <section id="order-history" class="shop-section">
+      <div class="section-heading"><div><p class="eyebrow">YOUR ACCOUNT</p><h2>Recent orders</h2></div><p id="orders-status" class="result-count">Loading…</p></div>
+      <div id="orders-list" class="orders-list"></div>
+    </section>
+  </main>
+
+  <div id="drawer-backdrop" class="backdrop" hidden></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="drawer-heading"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your cart</h2></div><button id="close-cart" class="icon-button" type="button" aria-label="Close cart">×</button></div>
+    <div id="cart-empty" class="cart-empty visible">Your cart is waiting for something lovely.</div>
+    <div id="cart-items"></div>
+    <div id="cart-summary" class="cart-summary hidden">
+      <div class="subtotal"><span>Subtotal</span><strong id="cart-subtotal">₹0</strong></div>
+      <button id="checkout-button" class="primary-button" type="button">Continue to checkout</button>
+      <button id="continue-shopping" class="text-button" type="button">Continue shopping</button>
+    </div>
+  </aside>
+
+  <dialog id="checkout-dialog" class="checkout-dialog">
+    <form id="checkout-form" method="dialog">
+      <p class="eyebrow">ALMOST YOURS</p><h2>Place your demo order</h2>
+      <p class="muted">This sandbox checkout creates a test order using the demo user account.</p>
+      <div class="checkout-total"><span>Order total</span><strong id="checkout-total">₹0</strong></div>
+      <div class="dialog-actions"><button class="text-button" type="button" onclick="document.getElementById('checkout-dialog').close()">Cancel</button><button class="primary-button" type="submit">Place demo order →</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer class="site-footer"><span class="brand"><span class="brand-mark">S</span> ShopSphere</span><span>Everyday, better. © <span id="year"></span></span></footer>
+</body>
+</html>
